@@ -1,0 +1,202 @@
+KrillixWebsite/
+ ├─ index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>krillix’s tweaks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- INSTALLER -->
+<div class="installer" id="installer">
+  <div class="installer-box">
+    <h2>krillix’s tweaks Setup</h2>
+    <p>Preparing to install krillix’s tweaks.</p>
+    <div class="progress"><div class="bar" id="installBar"></div></div>
+    <button id="installBtn">Install</button>
+  </div>
+</div>
+
+<!-- SPLASH -->
+<div class="splash" id="splash" hidden>
+  <div class="splash-card">
+    <h1>krillix’s tweaks</h1>
+    <p>Initializing modules...</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="menu" id="menu" hidden>
+  <div class="titlebar" id="titlebar">
+    <span>krillix’s tweaks</span>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar">
+      <button class="nav active" data-tab="perf">⚡ Performance</button>
+      <button class="nav" data-tab="stats">📊 Stats</button>
+    </div>
+
+    <div class="main">
+      <div class="content active" id="perf">
+        <label>Game Profile</label><br>
+        <select id="gameProfile">
+          <option value="fortnite">Fortnite</option>
+          <option value="valorant">Valorant</option>
+          <option value="cs">CS</option>
+        </select>
+
+        <div class="toggle"><input type="checkbox"> CPU Scheduling</div>
+        <div class="toggle"><input type="checkbox"> GPU Latency Boost</div>
+        <div class="toggle"><input type="checkbox"> Memory Optimization</div>
+
+        <div class="metrics">
+          <div>FPS: <span id="fps">142</span></div>
+          <div>Ping: <span id="ping">32</span> ms</div>
+          <div>CPU: <span id="cpu">46</span>%</div>
+        </div>
+
+        <div class="actions">
+          <button id="apply">Apply</button>
+          <button id="revert">Revert</button>
+        </div>
+
+        <hr>
+        <label>Configuration</label><br>
+        <select id="configSelect"><option>Select config</option></select>
+        <button id="saveCfg">Save</button>
+        <button id="loadCfg">Load</button>
+      </div>
+
+      <div class="content" id="stats">
+        <canvas id="graph" width="400" height="160"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+ ├─ style.css
+*{box-sizing:border-box;font-family:Inter,system-ui}
+body{margin:0;height:100vh;overflow:hidden;background:radial-gradient(circle at top,#0b0b15,#050509);color:#ddd}
+
+/* INSTALLER */
+.installer{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:#050509}
+.installer-box{width:460px;padding:28px;background:rgba(20,20,35,.9);border-radius:12px;box-shadow:0 0 60px rgba(168,85,247,.45)}
+.installer-box h2{margin:0;color:#c084fc}
+.installer-box p{font-size:14px;opacity:.85}
+.progress{height:8px;background:rgba(255,255,255,.1);border-radius:8px;overflow:hidden;margin:16px 0}
+.bar{height:100%;width:0%;background:linear-gradient(90deg,#7c3aed,#a855f7);transition:.4s ease}
+
+/* SPLASH */
+.splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#050509}
+.splash-card{width:420px;padding:30px;background:rgba(20,20,35,.75);backdrop-filter:blur(16px);border-radius:16px;box-shadow:0 0 60px rgba(168,85,247,.5);text-align:center}
+.splash-card h1{margin:0;color:#c084fc}
+
+/* APP */
+.menu{width:880px;height:540px;margin:60px auto;background:rgba(20,20,35,.7);backdrop-filter:blur(18px);border-radius:14px;box-shadow:0 25px 80px rgba(0,0,0,.65),0 0 60px rgba(168,85,247,.35);display:flex;flex-direction:column}
+.titlebar{height:42px;padding:0 12px;background:rgba(0,0,0,.35);display:flex;align-items:center;cursor:move}
+.titlebar span{color:#c084fc;font-weight:600}
+.layout{flex:1;display:flex}
+.sidebar{width:170px;background:rgba(0,0,0,.35);padding:10px}
+.nav{width:100%;padding:10px;margin-bottom:6px;border:none;background:none;color:#aaa;text-align:left;border-radius:6px;cursor:pointer}
+.nav.active{background:rgba(168,85,247,.25);color:#c084fc}
+.main{flex:1;padding:16px}
+.content{display:none}
+.content.active{display:block}
+.toggle{margin:8px 0}
+.metrics{display:flex;gap:24px;font-size:18px;margin-top:14px}
+.metrics span{color:#c084fc;font-weight:600}
+.actions{margin-top:16px}
+button{padding:8px 16px;border-radius:6px;background:rgba(168,85,247,.25);border:1px solid rgba(168,85,247,.4);color:white;cursor:pointer}
+button:hover{background:rgba(168,85,247,.4)}
+select{padding:6px;border-radius:6px;background:rgba(0,0,0,.4);color:#c084fc;border:1px solid rgba(168,85,247,.4)}
+canvas{width:100%;background:rgba(0,0,0,.3);border-radius:8px}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 18px;background:rgba(20,20,30,.85);backdrop-filter:blur(10px);border-radius:10px;border:1px solid rgba(168,85,247,.4);color:#c084fc;opacity:0;transform:translateY(10px);transition:.4s ease;z-index:9999}
+.toast.show{opacity:1;transform:translateY(0)}
+body::after{content:"krillixTweaks.exe";position:fixed;bottom:10px;right:14px;font-size:11px;opacity:.25;color:#c084fc}
+
+ ├─ script.js
+/* INSTALLER */
+installBtn.onclick = () => {
+  let i = 0;
+  const iv = setInterval(() => {
+    i += Math.random() * 18;
+    installBar.style.width = Math.min(i, 100) + "%";
+    if (i >= 100) {
+      clearInterval(iv);
+      installer.remove();
+      splash.hidden = false;
+      startSplash();
+    }
+  }, 420);
+};
+
+/* SPLASH */
+function startSplash() {
+  let p = 0;
+  const iv = setInterval(() => {
+    p += 15;
+    bar.style.width = p + "%";
+    if (p >= 100) {
+      clearInterval(iv);
+      splash.remove();
+      menu.hidden = false;
+    }
+  }, 300);
+}
+
+/* SIDEBAR */
+document.querySelectorAll(".nav").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".nav,.content").forEach(e => e.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById(b.dataset.tab).classList.add("active");
+  };
+});
+
+/* METRICS */
+let base = { fps: 142, ping: 32, cpu: 46 }, boosted = false;
+
+function animate(el,f,t,d=1200){const s=performance.now();function a(n){let p=Math.min((n-s)/d,1);el.textContent=Math.round(f+(t-f)*p);if(p<1)requestAnimationFrame(a)}requestAnimationFrame(a)}
+
+const profiles={fortnite:{fpsMin:387,fpsRange:33,pingMin:2,pingRange:3,cpu:20},valorant:{fpsMin:420,fpsRange:40,pingMin:3,pingRange:4,cpu:22},cs:{fpsMin:360,fpsRange:50,pingMin:4,pingRange:5,cpu:24}}
+let profile=profiles.fortnite;
+
+gameProfile.onchange=e=>{profile=profiles[e.target.value];toastMsg("Profile loaded");};
+
+function toastMsg(t){toast.textContent=t;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2600);}
+
+apply.onclick=()=>{if(boosted)return;boosted=true;animate(fps,+fps.textContent,profile.fpsMin+Math.random()*profile.fpsRange);animate(ping,+ping.textContent,profile.pingMin+Math.random()*profile.pingRange);animate(cpu,+cpu.textContent,profile.cpu);toastMsg("Tweaks successfully applied");};
+
+revert.onclick=()=>{boosted=false;animate(fps,+fps.textContent,base.fps);animate(ping,+ping.textContent,base.ping);animate(cpu,+cpu.textContent,base.cpu);};
+
+/* GRAPH */
+const ctx=graph.getContext("2d");let data=Array(40).fill(140);setInterval(()=>{const fpsVal=+fps.textContent;data.push(fpsVal);data.shift();ctx.clearRect(0,0,graph.width,graph.height);ctx.strokeStyle="#a855f7";ctx.beginPath();data.forEach((v,i)=>{const x=i*(graph.width/data.length);const y=graph.height-v;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();},500);
+
+/* CONFIG SAVE / LOAD */
+const toggles=document.querySelectorAll(".toggle input");
+function refreshCfg(){configSelect.innerHTML='<option>Select config</option>';Object.keys(localStorage).filter(k=>k.startsWith("krillix_cfg_")).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=k.replace("krillix_cfg_","");configSelect.appendChild(o);});}
+refreshCfg();
+saveCfg.onclick=()=>{const n=prompt("Config name?");if(!n)return;localStorage.setItem("krillix_cfg_"+n,JSON.stringify({toggles:[...toggles].map(t=>t.checked),profile:gameProfile.value}));refreshCfg();toastMsg("Configuration saved");};
+loadCfg.onclick=()=>{const k=configSelect.value;if(!k)return;const c=JSON.parse(localStorage.getItem(k));toggles.forEach((t,i)=>t.checked=c.toggles[i]);gameProfile.value=c.profile;profile=profiles[c.profile];toastMsg("Configuration loaded");};
+
+/* DRAG */
+let dx,dy,drag=false;
+titlebar.onmousedown=e=>{drag=true;dx=e.offsetX;dy=e.offsetY;};
+document.onmouseup=()=>drag=false;
+document.onmousemove=e=>{if(drag){menu.style.position="absolute";menu.style.left=e.pageX-dx+"px";menu.style.top=e.pageY-dy+"px";}};
+
+/* LIVE METRIC FLUCTUATION */
+setInterval(()=>{let fpsBase,fpsRange,cpuBase,cpuRange,pingBase,pingRange;if(boosted){fpsBase=profile.fpsMin+profile.fpsRange/2;fpsRange=profile.fpsRange;cpuBase=profile.cpu;cpuRange=4;pingBase=profile.pingMin;pingRange=profile.pingRange}else{fpsBase=base.fps;fpsRange=10;cpuBase=base.cpu;cpuRange=4;pingBase=base.ping;pingRange=2}const fpsJitter=(Math.random()-0.5)*fpsRange*2;fps.textContent=Math.round(fpsBase+fpsJitter);const pingJitter=pingBase+Math.random()*pingRange;ping.textContent=pingJitter.toFixed(1);const cpuJitter=cpuBase+(Math.random()*cpuRange-cpuRange/2);cpu.textContent=Math.round(cpuJitter);},120);
+
+ └─ tweaks/
